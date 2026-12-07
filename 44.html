@@ -11,7 +11,7 @@ body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padd
 #speletajs, #pretinieks, #moneta { position: absolute; width: 30px; height: 30px; }
 #speletajs { background: #245b91; left: 20px; top: 160px; border-radius: 4px; }
 /* 1. UZDEVUMS: drīksti mainīt #pretinieks krāsu (background) un noapaļojumu */
-#pretinieks { background: #b3261e; left: 0px; top: 95px; border-radius: 4px; }
+#pretinieks { background: #25b907; left: 0px; top: 95px; border-radius: 4px; }
 #moneta { background: #ffca28; left: 140px; top: 160px; border-radius: 50%; }
 button { font: inherit; padding: 10px 14px; margin: 4px 6px 4px 0; cursor: pointer; background-color: #245b91; color: #ffffff; border: 0; border-radius: 8px; }
 button.secondary { background-color: #475569; }
@@ -31,7 +31,7 @@ img { max-width: 100%; height: auto; }
 
 <button id="sakt">Sākt</button>
 <button id="apturet">Apturēt</button>
-<!-- 3. UZDEVUMS: šeit pievieno pogu <button class="secondary" id="atjaunot">Atjaunot</button> -->
+<button class="secondary" id="atjaunot">Atjaunot</button>
 
 <p id="stavoklis">Stāvoklis: Apturēts</p>
 <p id="vieta">Pretinieka X: 0</p>
@@ -40,7 +40,7 @@ img { max-width: 100%; height: auto; }
 // === PRETINIEKA STĀVOKLIS UN ĀTRUMS (2. uzdevumā maini atrums uz 3) ===
 let x = 0;
 let taimeris = null;
-const atrums = 2;
+const atrums = 3;
 
 // === VIENA KUSTĪBAS SOĻA FUNKCIJA ===
 function solis() {
@@ -50,12 +50,13 @@ function solis() {
     x = 0;
   }
   document.getElementById("pretinieks").style.left = x + "px";
-  // 2. UZDEVUMS: šeit atjauno #vieta tekstu ar pašreizējo x vērtību
+  document.getElementById("vieta").textContent = "Pretinieka X: " + x;
 }
 
 // === TAIMERA SĀKŠANA UN APTURĒŠANA ===
 function sakt() {
   // 3. UZDEVUMS: šeit vispirms apturi iepriekšējo taimeri ar clearInterval
+  clearInterval(taimeris);
   taimeris = setInterval(solis, 30);
   document.getElementById("stavoklis").textContent = "Stāvoklis: Kustas";
 }
@@ -67,10 +68,18 @@ function apturet() {
 }
 
 // === 3. UZDEVUMS: šeit izveido funkciju atjaunot() un piesaisti pogai #atjaunot ===
+function atjaunot() {
+  apturet();
+  x = 0;
+  document.getElementById("pretinieks").style.left = x + "px";
+  document.getElementById("vieta").textContent = "Pretinieka X: 0";
+  document.getElementById("atjaunot").addEventListener("click", atjaunot);
+}
 
 // === POGU KLAUSĪTĀJI UN SĀKUMA NOVIETOJUMS (šo daļu nemaini) ===
 document.getElementById("sakt").addEventListener("click", sakt);
 document.getElementById("apturet").addEventListener("click", apturet);
+document.getElementById("atjaunot").addEventListener("click", atjaunot);
 document.getElementById("pretinieks").style.left = x + "px";
 </script>
 </body>
